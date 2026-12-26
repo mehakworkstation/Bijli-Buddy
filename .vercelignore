@@ -1,0 +1,7 @@
+# Vercel serves the standalone browser app. Keep the local Node entry point
+# and the separate Cloudflare Worker out of its framework detection.
+server.js
+hosted/
+tests/
+evidence/
+Start Bijli Buddy.cmd
