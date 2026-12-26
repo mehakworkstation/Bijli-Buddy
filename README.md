@@ -4,6 +4,10 @@ A home energy assistant for Karachi. It covers [CodeStorm track 5, Bijli Buddy â
 
 ![Example household](evidence/1366-sample.jpg)
 
+## [Open the live app](https://bijli-buddy-alpha.vercel.app/)
+
+Launch Bijli Buddy to keep a home on the server. Explore example is separate and resets on refresh. The live app uses a secure, HTTP-only cookie to find your private home on this browser. Export a backup under History before clearing cookies or moving to another device. Use Restore backup to bring over a home from the offline file or Windows server. On your first visit after the upgrade, use **Import saved home** to copy a previous browser-only home from this same site before making new edits. This leaves your original browser copy intact.
+
 ## Run on Windows
 
 1. Extract the full ZIP. Keep the files together.
@@ -51,14 +55,18 @@ The planner ranks permitted appliances by total units saved per minute of daily 
 
 ## Storage and tests
 
+Vercel runs the functions in api/ with Node.js 24. Connect a private Blob store to the project (BLOB_STORE_ID with Vercel OIDC or a server-only BLOB_READ_WRITE_TOKEN). Use the repository root and the build settings from vercel.json. Run `npm ci` and `npm run build:vercel` to build the deployed HTML into dist/. On Vercel the build also exercises a fresh synthetic home against real storage and removes its test record.
+
+GET /api/health reports configuration and feeder count. GET /api/home issues a browser cookie and loads that household. PUT /api/home validates and recalculates the data before saving. Revision numbers and conditional writes prevent stale changes from overwriting a newer home. POST /api/analyze evaluates the example without saving. Household requests require X-Bijli set to 1. The HTML file at the repository root stays usable offline.
+
 The Node API binds to loopback by default and stores homes under the user's home directory in `.bijli-buddy/homes.sqlite`. Use BIJLI_DATA to choose a directory and PORT to change the port. A random HttpOnly cookie selects the home. Keep it private. Clearing cookies loses access, so use History to export a backup first. Use the same host on each visit. This local setup is for personal use. Example calculations never write to the household database.
 
 The optional hosted implementation uses a Worker and a D1 SQLite binding named DB. Its HTTP handler and migration are in hosted/. Run `npm run build:worker` at the project root to generate hosted/index.mjs, and apply the supplied SQL once to an empty database before deployment. Keep access private. The hosted app also uses a browser cookie to select a household and does not sync with the local server.
 
 - `node build.js` rebuilds index.html from ui/, data/, energy.js and the bundled licenses. Restart the server after rebuilding.
-- `npm test` runs calculation, schedule and HTTP tests without external packages.
+- `npm test` runs calculation, schedule, HTTP and Vercel adapter tests after `npm ci`.
 - `npm run test:worker` builds the hosted version and tests its API against an in-memory SQLite adapter.
-- For optional browser tests only, install Playwright with `npm install --no-save playwright`, then `npx playwright install chromium` and `npm run test:browser`. To use an existing Chromium binary, set CHROME_PATH. The tests use an in-memory database. The evidence folder includes captured results and screenshots. A mobile viewport was tested in Chromium, with no physical phone or Windows desktop involved.
+- For optional browser tests only, install Playwright with `npm install --no-save playwright`, then `npx playwright install chromium` and `npm run test:browser`. To use an existing Chromium binary, set CHROME_PATH. By default the tests use an in-memory database and the offline file. To exercise your deployed app, set BIJLI_TEST_URL to its HTTPS URL. This creates isolated synthetic browser sessions and writes test data to the configured store. The evidence folder includes captured results and screenshots. A mobile viewport was tested in Chromium, with no physical phone or Windows desktop involved.
 
 ## Sources and authorship
 

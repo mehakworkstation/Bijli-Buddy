@@ -16,5 +16,7 @@ fs.writeFileSync('index.html',html);
 // Keep the standalone HTML and the browser icons together for static hosts.
 fs.mkdirSync('dist',{recursive:true});
 for(const file of ['index.html','favicon.svg','favicon.ico','apple-touch-icon.png']){
- fs.copyFileSync(file,'dist/'+file);
+ if(file==='index.html' && process.argv.includes('--vercel')){
+   fs.writeFileSync('dist/index.html',html.replace('<head>','<head><meta name="bijli-api" content="vercel">'));
+ }else fs.copyFileSync(file,'dist/'+file);
 }

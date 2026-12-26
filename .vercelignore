@@ -1,5 +1,4 @@
-# Vercel serves the standalone browser app. Keep the local Node entry point
-# and the separate Cloudflare Worker out of its framework detection.
+# Vercel serves dist/ and the functions in api/. SQLite and the Worker run separately.
 server.js
 hosted/
 tests/

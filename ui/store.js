@@ -1,4 +1,5 @@
-const web=!!document.querySelector('meta[name=bijli-api]');
+const apiMode=document.querySelector('meta[name=bijli-api]')?.content;
+const web=!!apiMode;
 let sample=Energy.initial(true),ram=null,rev=0,storeOK=true;
 const localKey='bijli-v1';
 try{localStorage.setItem('bijli-test','ok');localStorage.removeItem('bijli-test');
@@ -11,6 +12,10 @@ function syncTheme(){
 syncTheme();new MutationObserver(syncTheme).observe(root,{attributes:true,attributeFilter:['data-theme']});
 window.Bridge={
  Energy,feeders,web,storeOK,
+ get previousHome(){
+  if(apiMode!=='vercel'||this.demo||rev!==0||!storeOK)return null;
+  try{return JSON.parse(localStorage.getItem(localKey))?.state||null}catch{return null}
+ },
  async get(state){
   const demo=this.demo;
   if(!web){
@@ -25,7 +30,7 @@ window.Bridge={
   const method=demo?'POST':state?'PUT':'GET';
   const resp=await fetch(demo?'/api/analyze':'/api/home',{method,headers:{'Content-Type':'application/json','X-Bijli':'1'},
     body:method==='GET'?undefined:JSON.stringify({state:state||sample,revision:rev})});
-  if(!resp.headers.get('content-type')?.includes('application/json'))throw Error('The local API did not respond. Start Bijli Buddy.cmd or open index.html directly.');
+  if(!resp.headers.get('content-type')?.includes('application/json'))throw Error('The server did not respond. Reload and try again.');
   const r=await resp.json();if(!resp.ok)throw Error(r.error);
   if(demo)sample=r.state;else rev=r.revision;
   return r

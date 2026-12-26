@@ -1,10 +1,10 @@
-// Optional end-to-end test. The app itself has no package dependencies.
+// Each test opens a new browser context with empty cookies and storage.
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
 const {pathToFileURL}=require('node:url');
 const srv=require('../server').create(':memory:');
 async function check(browser,url,width,backend){
  const p=await browser.newPage({viewport:{width,height:840},reducedMotion:backend?'no-preference':'reduce',timezoneId:'America/New_York'});
- p.setDefaultTimeout(12000);const errors=[];
+ p.setDefaultTimeout(process.env.BIJLI_TEST_URL?45000:12000);const errors=[];
  p.on('pageerror',e=>{errors.push(e.message);console.log('Page error',e.message.slice(0,150))});
  await p.goto(url);
  const loc=x=>p.frameLocator('#review').locator(x);
@@ -104,6 +104,9 @@ async function check(browser,url,width,backend){
  await act('planner');await fill({budget:6500});await field('limit').selectOption('200');await contains('105 min less per day','#planPreview');
  await contains('5 kWh/day','#planPreview');await snap('meter-plan');await save();
  await contains('212.5 kWh');await contains('1,250.30 over');assert.deepEqual(errors,[]);
+ if(process.env.BIJLI_TEST_URL){
+   await act('switch');await nav('history');await act('reset');await save();await contains('What runs');
+ }
  console.log('Directory, logs, deletion, backup, recovery, persistence and isolation passed at',width);
  await p.close()
 }
@@ -111,6 +114,10 @@ async function check(browser,url,width,backend){
  await new Promise(ok=>srv.listen(0,'127.0.0.1',ok));
  const b=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined,args:['--disable-gpu']});
  try{
+ if(process.env.BIJLI_TEST_URL){
+   for(const width of [1366,360])await check(b,process.env.BIJLI_TEST_URL,width,true);
+   return;
+ }
  await check(b,'http://127.0.0.1:'+srv.address().port,1366,true);
  await check(b,pathToFileURL(require.resolve('../index.html')).href,360,false);
  }finally{await b.close();srv.close()}

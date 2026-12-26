@@ -50,7 +50,7 @@ async function run(next,msg='',dest=tab){
   if(tab!==dest||msg==='Appliance saved'||msg==='Hours updated'||msg==='Appliance removed')window.scrollTo(0,0);
   tab=dest;render();if(msg)notify(msg)
  }catch(err){
-  const message=err.message==='Failed to fetch'?'Cannot reach the server. Check that its window is open and try again.':err.message;
+  const message=err.message==='Failed to fetch'?'Cannot reach the server. Check your connection and try again.':err.message;
   if($('modal').open)$('issue').textContent=message;
   else if(!s)$('main').innerHTML=heading('Could not load your home',esc(message))+button('retry','Try again','blue');
   else notify(message);
@@ -189,6 +189,9 @@ function render(){
  $('sampleInfo').hidden=!B.demo||tab==='overview';
  $('labNav').innerHTML=Object.entries(tabs).map(([k,v])=>'<button data-act="'+k+'" aria-pressed="'+(tab===k)+'">'+v+'</button>').join('');
  $('main').innerHTML=({overview,meter,bill,power,history:historyView})[tab]();
+ if(B.previousHome&&['overview','history'].includes(tab)){
+  $('main').insertAdjacentHTML('afterbegin',group('<span>A home saved in this browser is available.</span>',button('importLocal','Import saved home','link')));
+ }
  $('storage').textContent=B.demo?'Example · Your saved home is unchanged.':B.web?'Saved for this browser on the server':B.storeOK?'Saved in this browser':'Temporary session · Download a backup before closing';
  if(tab==='power'){$('search').oninput=$('grid').onchange=matches;matches()}
  if($('what')){$('what').value=String(result.values.indexOf(Math.max(...result.values)));$('what').onchange=()=>preview(true);$('hours').oninput=()=>preview();
@@ -244,6 +247,11 @@ document.addEventListener('click',async e=>{
  const a=el.dataset.act,i=Number(el.dataset.i);
  if(Object.hasOwn(tabs,a))return go(a);
  switch(a){
+ case 'importLocal':{
+   const previous=B.previousHome;
+   if(previous)confirmChange('Import saved home?', 'Copy this browser’s appliances, readings, settings and history to your private server home? The original stays in this browser.',()=>run(previous,'Home imported','overview'));
+   break;
+ }
  case 'planner':return showPlanner();
  case 'retry':return run();
  case 'cancel':return $('modal').close();
