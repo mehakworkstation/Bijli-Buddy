@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+ --ink:#32160c;--muted:#674e44;--blue:#d35628;--over:#ffffffb0;--faint:#ffffff65;
+ --glass:linear-gradient(124deg,#ffffffbf,#fffcf98f 50%,#ffffffa8);
+ --rim:#fffffff2;--edge:#9a6b5a26;--line:#84513e25;--lift:0 16px 46px -24px #c1603c4a;
+ --accent:#d5582a;--on:#fff;--soft:#fef0e4;--signal:#d93043;--tone:#991e33;
+ --foam:#ffffff7d;--alert:#ffe8e8ad;--card:#ffffffa8;--route:#e7693b;
+ --page:#fff9f3;--m:dm-mono,monospace; color-scheme:light;
+}
+html[data-theme=dark]{
+ --ink:#fff9f3;--muted:#f0d8c2;--blue:#fddfc3;--over:#e8b68736;--faint:#391c1268;
+ --glass:linear-gradient(115deg,#422115d4,#411f13a6,#321b12ce);--edge:#fccea422;
+ --rim:#feead754;--line:#feefe226;--lift:0 20px 60px -24px #0008;
+ --accent:#f6a458;--soft:#5e2b19;--signal:#ff7a8e;--tone:#ffd1d3;--alert:#60182b66;
+ --foam:#331b128a;--card:#34170dcc;--route:#fbbe86;--page:#32160c; color-scheme:dark;
+}
+html,body{margin:0;min-height:100%;background:transparent;color-scheme:normal}
+body{font-family:dm-sans,sans-serif;color:var(--ink);padding:clamp(18px,3.5vh,46px) 0 46px;position:relative;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;padding:0;border:none;background:none;display:inline-flex;align-items:center;justify-content:center;min-height:42px;min-width:0;line-height:1.25;font-size:15px;letter-spacing:-.02em;border-radius:99px;transition:background .18s,box-shadow .18s,transform .18s;white-space:nowrap}
+button:not(:disabled):hover{background:var(--over)}
+button:not(:disabled):active{transform:scale(.975)}
+button:disabled{opacity:.58;cursor:wait}
+:focus-visible,[role=button]:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+button i,[data-icon]{display:inline-flex;align-items:center;justify-content:center;flex:none}
+button i+span{margin-left:9px}button span+i{margin-left:7px}
+button.blue,button.solid{color:var(--on);background:var(--accent);box-shadow:inset 0 1px 2px #ffffff40,0 6px 15px -10px #ad3f17aa;padding:0 20px}
+button.blue:not(:disabled):hover,button.solid:not(:disabled):hover{background:#f26f3f;box-shadow:0 8px 18px -9px #d3562899}
+button.icon{width:42px;height:42px;flex:none}
+h1,h2,h3,p{margin:0}
+#labNav button{color:var(--muted)}

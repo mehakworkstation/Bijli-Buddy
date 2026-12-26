@@ -1,0 +1,12 @@
+Checking 1366 server
+Landing page, calculator, theme, return and dashboard shortcuts passed
+Example and tariff transition passed
+Appliance editor, readings, adjustments, and archive passed
+Budget preview, protection, device locks, apply, undo and meter guidance passed
+Directory, logs, deletion, backup, recovery, persistence and isolation passed at 1366
+Checking 360 offline
+Landing page, calculator, theme, return and dashboard shortcuts passed
+Example and tariff transition passed
+Appliance editor, readings, adjustments, and archive passed
+Budget preview, protection, device locks, apply, undo and meter guidance passed
+Directory, logs, deletion, backup, recovery, persistence and isolation passed at 360

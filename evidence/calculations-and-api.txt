@@ -1,0 +1,40 @@
+✔ Empty home has no implied consumption or estimate (2.567655ms)
+✔ Example appliance breakdown, whole-unit rounding and exact charges (2.917602ms)
+✔ Reducing AC by an hour crosses the 200 unit boundary (0.884872ms)
+✔ Standard band transitions change the rate on all units (0.67078ms)
+✔ Protected first slab, incremental rate and cutoff (0.287743ms)
+✔ Lifeline thresholds, one kW condition and rollover (1.489332ms)
+✔ Time of use split and both branches of demand calculation (0.25243ms)
+✔ Signed adjustment, manual tax and credit (0.279611ms)
+✔ Meter extrapolation stays independent of appliances (1.596324ms)
+✔ Reject broken readings, invalid backups, appliance limits and duplicate running outages (2.136025ms)
+✔ Snapshot integrity and all 2,604 start/end boundaries in PKT (46.577651ms)
+✔ Cross-midnight outage, next day, and time zone independence (0.23905ms)
+✔ Malir City published windows and next change (0.526984ms)
+✔ Old backups acquire empty targets, never a new budget (9.343611ms)
+✔ Model rejects bad limits, negative rupees, fake device permissions and fractional paisa (2.299632ms)
+✔ Apply the demo advice and reproduce the exact forecast without mutating the original (2.009956ms)
+✔ Budget-only caps cross each slab at the exact price of one more billed unit (63.238503ms)
+✔ No invented energy allowance when even the base cost exceeds the target (1.853571ms)
+✔ Invalid inverse for a credit larger than the energy rate is explained (0.51789ms)
+✔ Tighter target wins, time-of-use does not invent a slab (2.878453ms)
+✔ 170 units after day 24 allows 5/day, needs a 105-minute change for 6 days (1.188239ms)
+✔ Meter data never changes retrospectively, no suggestions for closed or exceeded cycles (4.093954ms)
+✔ Sparse-use devices cannot be assigned more days than remain (1.750536ms)
+✔ Critical appliances are protected even with a forced opt-in, unknown devices default off (7.683897ms)
+✔ Multiple-device plans recalculate tier changes once, without double-counting (1.354279ms)
+✔ Empty profile can set a target without a manufactured forecast (0.856229ms)
+✔ 10,000 deterministic scenarios match their reapplied appliance estimates (266.082105ms)
+✔ HTML selects API mode, health reports the real directory, only known routes are served (73.668034ms)
+✔ Example analysis is stateless and isolated from the saved database (32.752347ms)
+✔ Separate browser homes, stale writes refused, state survives SQLite restart (41.956339ms)
+✔ Invalid requests rejected without altering stored data (14.061219ms)
+✔ Planner API validates, persists and recalculates targets instead of trusting a client result (15.569469ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 647.442936

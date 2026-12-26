@@ -1,0 +1,14 @@
+<svg viewBox="0 0 500 240" class="city" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fffdee"/><stop offset="1" stop-color="#ffe096"/></linearGradient><linearGradient id="walls" x2="0" y2="1"><stop stop-color="#a63f17"/><stop offset="1" stop-color="#652713"/></linearGradient><pattern id="win" width="13" height="12" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#ffe4a0" opacity=".7"/></pattern></defs>
+<circle cx="321" cy="114" r="103" fill="none" stroke="#fff6cc" opacity=".4"/><circle cx="321" cy="114" r="85" fill="none" stroke="#fff6cc" opacity=".6"/><circle cx="321" cy="114" r="66" fill="url(#sun)"/>
+<path fill="#f18a49" d="M0 150h70v-12h30v14h39v-27h26v9h10v-32h16v39h27v-19h30v20h35v-26h19v29h36v-8h45V87h23v59h30v-39h36v40h28v93H0Z"/>
+<g fill="#d45b24"><path d="M45 196v-38h46v15h23v-28h26v21h40v-18h92v17h13v-35h35v52h22v-22h88v-37h70v117H45Z"/>
+<path d="M184 149l6-37h66l6 37zm15-39a24 23 0 0 1 48 0zM222 82h2v12h-2z"/></g><path d="M214 148v-16q9-17 18 0v16" fill="#ffbe78"/>
+<path fill="url(#walls)" d="M0 186h90v-12h43v13h78v-18h46v23h52v-31h21v-14h45v21h32v-20h60v-8h33v100H0Z"/>
+<g fill="url(#win)"><path d="M116 183h12v29h-12zm106-4h27v27h-27zm116-22h31v21h-31zm78 3h43v32h-43z"/></g>
+<g fill="#532819"><path d="M0 191h73v19h45v-8h63v-10h38v27h42v-25h59v15h29v-19h51v-10h100v60H0Z"/>
+<path d="M420 234l5-198h5l5 198zm-262-8 5-125h3l3 125z"/><rect x="397" y="48" width="62" height="5"/><rect x="401" y="67" width="54" height="5"/><rect x="146" y="107" width="37" height="3"/><rect x="150" y="119" width="28" height="3"/>
+<path d="M375 202c-6-31-9-49-5-80h2q-1 42 10 80Z"/><path d="M371 126q-2-29-22-21 10-1 16 17-21-19-33 6 17-11 33-2-22-1-17 28 3-18 21-27 9 4 15 26 6-20-9-28 13-7 27 4-7-21-28-7 5-17 18-18-23-6-21 22"/>
+</g><g fill="none" stroke="#542a18" stroke-width="1.6"><path d="M0 104q77 39 151 1 102 92 253-62 47 24 96 5M0 114q72 34 153 3 127 103 254-55 49 27 93 4M178 105q147 64 274-62 24 10 48 7"/><path stroke-width="4" d="M404 50v-9m48 9v-9m-45 28v-9m39 9v-9m-295 48v-5m27 5v-5m-25 17v-5"/>
+<path d="M250 57q6 0 9 5 2-6 8-7m-36 14q4 0 6 4 3-5 7-5m91 24q4-2 8 3 2-6 7-7"/></g>
+</svg>

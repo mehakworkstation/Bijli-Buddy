@@ -1,0 +1,6 @@
+
+> bijli-buddy@4.0.0 test:worker
+> node build.js && node hosted/build.mjs && node hosted/test.mjs
+
+Worker SQL adapter checks passed
+Worker budget, tariff boundary, meter plan and saved goals verified

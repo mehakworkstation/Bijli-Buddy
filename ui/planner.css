@@ -1,0 +1,64 @@
+.planAccess{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px}
+.planAccess button.link{font-weight:700;padding:0 6px;min-height:32px}
+.planAccess small{color:var(--blue);font-size:13px;line-height:1.2}
+.planGroup{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#modal:has(#planPreview){width:min(550px,96%);padding:25px;overflow:auto;overscroll-behavior:contain}
+.planFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#modal .planFields label{margin-top:14px}
+#modal .hint{display:block;margin:9px 0 3px;font-weight:400}
+#modal details{padding:11px 0 4px}
+#modal summary{cursor:pointer;font-weight:700;color:var(--blue);font-size:14px}
+#modal .flexOption{display:flex;align-items:center;gap:10px;margin-top:10px;overflow-wrap:anywhere}
+#modal .flexOption input{display:inline-block;width:18px;min-height:18px;height:18px;padding:0;margin:0;accent-color:var(--accent);flex:none}
+#planPreview{overflow-wrap:anywhere}
+#planPreview p,#modal details p{margin:8px 0;font-size:14px}
+.planTotals,.afterPlan{background:var(--tag);border-radius:19px;padding:16px;margin:12px 0}
+.planTotals strong,.afterPlan strong{display:block;font-size:clamp(22px,3vw,28px);letter-spacing:-.04em;font-weight:400}
+.planTotals b,.afterPlan b{display:block}
+.planTotals .daily b{display:inline}
+.planTotals .planRight{text-align:right}
+.planTotals .difference,.afterPlan b,.planStep strong{color:var(--blue);font-weight:700}
+.planTotals .allowance{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+#planPreview .allowance p{margin-bottom:0}
+#planPreview .slabLine{font-size:14px;margin:12px 0 17px;color:var(--ink)}
+#planPreview h3{font-size:19px}
+.planStep{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.planStep small,.afterPlan small{display:block;width:100%}
+#modal:has(#planPreview) .end{margin-top:8px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:600px){
+ .cityline{flex-wrap:wrap;gap:4px}
+ .cityline .planGroup{gap:6px;justify-content:space-between;width:100%}
+ .cityline .planAccess{flex:1;min-width:100px}
+ .cityline .planAccess button.link{padding:0}
+ .cityline .planAccess small{flex-basis:100%}
+ #modal:has(#planPreview){padding:17px}
+ .planFields{gap:8px}
+ .planFields label{font-size:13px}
+ .planFields select,.planFields input{padding:8px;font-size:16px}
+ .planTotals .row>div{min-width:0}
+ .planTotals .row{gap:4px}
+ .planTotals,.afterPlan{padding:12px}
+ .planTotals strong{font-size:20px}
+ .planTotals small{font-size:12px}
+ .planGroup{gap:8px}
+}
+.planTotals p b{display:inline}
+.planCompare .suggest{min-width:0}
+#modal .planCompare .suggest h3{line-height:1.25}
+@media(min-width:820px){
+ #modal:has(#planPreview){width:min(895px,94%);padding:28px 32px}
+ #modal .planCompare{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+ .planCompare .suggest{margin-top:12px}
+ .planCompare .suggest button{width:100%}
+ #modal:has(#planPreview) .end{margin-top:12px}
+ .planCompare .planTotals{margin-bottom:10px}
+ #modal .planCompare .slabLine{margin-bottom:0}
+ #devicePrefs[open]{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+ #devicePrefs summary,#devicePrefs p{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .planCompare .planTotals{margin-top:10px}
+ .planCompare .suggest button{width:100%}
+ #planPreview .slabLine{margin-bottom:12px}
+ .planCompare .suggest{padding-bottom:4px}
+}
