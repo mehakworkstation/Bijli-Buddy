@@ -16,6 +16,17 @@ test('HTML selects API mode, health reports the real directory, only known route
  a.deepEqual(await (await s.call('/api/health')).json(),{ok:true,feeders:651});
  a.equal((await s.call('/server.js')).status,404)
 });
+test('Logo icons are served without creating a household',async t=>{
+ const s=await launch();t.after(s.stop);
+ const html=await (await s.call('/')).text();
+ for(const [file,type] of [['favicon.svg','image/svg+xml'],['favicon.ico','image/x-icon'],['apple-touch-icon.png','image/png']]){
+   a.ok(html.includes('href="'+file+'"'));
+   const res=await s.call('/'+file);
+   a.equal(res.status,200);a.equal(res.headers.get('content-type'),type);
+   a.equal(res.headers.get('set-cookie'),null);
+   a.deepEqual(Buffer.from(await res.arrayBuffer()),fs.readFileSync(path.join(__dirname,'..',file)));
+ }
+});
 test('Example analysis is stateless and isolated from the saved database',async t=>{
  const s=await launch();t.after(s.stop);const cookie=await session(s);
  const result=await (await s.call('/api/analyze','POST',cookie,{state:E.initial(true)})).json();

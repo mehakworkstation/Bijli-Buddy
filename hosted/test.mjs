@@ -7,6 +7,11 @@ const db=new DatabaseSync(':memory:');db.exec(readFileSync('hosted/drizzle/0000_
 const env={DB:{prepare:q=>({bind:(...p)=>({first:()=>db.prepare(q).get(...p),run:()=>({meta:db.prepare(q).run(...p)})})})}};
 let cookie='';
 const call=(method='GET',data,path='/api/home')=>worker.fetch(new Request('https://example.invalid'+path,{method,headers:{cookie,'X-Bijli':'1','Content-Type':'application/json'},body:data&&JSON.stringify(data)}),env);
+for(const file of ['favicon.svg','favicon.ico','apple-touch-icon.png']){
+ const res=await call('GET',undefined,'/'+file);
+ assert.equal(res.status,200);
+ assert.deepEqual(Buffer.from(await res.arrayBuffer()),readFileSync(file));
+}
 const a=await call();assert.equal(a.status,200);cookie=a.headers.get('set-cookie').split(';')[0];
 const data={revision:0,state:Energy.initial(true)};
 assert.equal((await (await call('POST',data,'/api/analyze')).json()).bill.total,8511.60);

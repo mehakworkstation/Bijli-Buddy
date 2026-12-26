@@ -7,6 +7,10 @@ export default {
   if((path==='/'||path==='/index.html')&&req.method==='GET'){
     headers.set('Content-Type','text/html; charset=utf-8');return new Response(page,{headers})
   }
+  if(req.method==='GET'&&Object.hasOwn(icons,path)){
+    headers.set('Content-Type',path.endsWith('.svg')?'image/svg+xml':path.endsWith('.ico')?'image/x-icon':'image/png');
+    return new Response(Uint8Array.from(atob(icons[path]),c=>c.charCodeAt(0)),{headers});
+  }
   if(path==='/api/health'&&req.method==='GET')return json({ok:true,feeders:rows.length});
   if(!['/api/home','/api/analyze'].includes(path))return error('Unknown endpoint.',404);
   if(req.headers.get('x-bijli')!=='1'||req.headers.get('sec-fetch-site')==='cross-site')return error('Open the app on the same server.',403);

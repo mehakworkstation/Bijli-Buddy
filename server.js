@@ -10,6 +10,8 @@ function create(file){
  const save=db.prepare('UPDATE homes SET revision=revision+1,data=? WHERE id=? AND revision=?');
  const add=db.prepare('INSERT INTO homes VALUES(?,0,?)');
  const page=fs.readFileSync(path.join(__dirname,'index.html'),'utf8').replace('<head>', '<head><meta name="bijli-api" content="1">');
+ const icons=new Map(['favicon.svg','favicon.ico','apple-touch-icon.png'].map(name=>
+   ['/'+name,fs.readFileSync(path.join(__dirname,name))]));
  const server=http.createServer(async(req,res)=>{
   const send=(status,data)=>{
     res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});
@@ -21,6 +23,10 @@ function create(file){
    const route=req.url.split('?')[0];
    if(req.method==='GET'&&['/','/index.html'].includes(route)){
      res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(page);
+   }
+   if(req.method==='GET'&&icons.has(route)){
+     const type=route.endsWith('.svg')?'image/svg+xml':route.endsWith('.ico')?'image/x-icon':'image/png';
+     res.writeHead(200,{'Content-Type':type});return res.end(icons.get(route));
    }
    if(route==='/api/health'&&req.method==='GET')return send(200,{ok:true,feeders:rows.length});
    if(route!=='/api/home'&&route!=='/api/analyze')return send(404,{error:'Unknown endpoint.'});
