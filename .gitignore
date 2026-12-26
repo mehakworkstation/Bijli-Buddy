@@ -1,0 +1,5 @@
+node_modules/
+.bijli-buddy/
+*.sqlite*
+.env*
+hosted/index.mjs
